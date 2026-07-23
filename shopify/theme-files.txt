@@ -1,0 +1,206 @@
+{% liquid
+  assign guide = product.metafields.custom.product_guide.value
+%}
+
+<div class="page-width product-guide-wrapper">
+
+  {% if guide == blank %}
+
+    <p>No product guide available.</p>
+
+  {% else %}
+
+    <div class="product-guide">
+
+      <h2 class="product-guide__title">
+        {{ guide.title }}
+      </h2>
+
+      {% if section.settings.show_first_only %}
+
+        {% assign first_section = guide.guide_sections_list.value | first %}
+
+        {% if first_section != blank %}
+
+          <div class="guide-section">
+
+            <h3>{{ first_section.heading }}</h3>
+
+            {% if first_section.guide_items.value != blank %}
+
+              <div class="guide-items">
+
+                {% for item in first_section.guide_items.value %}
+
+                  <div class="guide-item">
+
+                    {% if item.image != blank %}
+                      <img
+                        src="{{ item.image | image_url: width: 300 }}"
+                        alt="{{ item.title }}"
+                        width="150"
+                        height="150"
+                      >
+                    {% endif %}
+
+                    <div class="guide-content">
+
+                      <h4>{{ item.title }}</h4>
+
+                      {% if item.description != blank %}
+                        <div>{{ item.description | metafield_tag }}</div>
+                      {% endif %}
+
+                    </div>
+
+                  </div>
+
+                {% endfor %}
+
+              </div>
+
+            {% endif %}
+
+          </div>
+
+        {% endif %}
+
+      {% else %}
+
+        {% for guide_section in guide.guide_sections_list.value %}
+
+          <div class="guide-section">
+
+            <h3>{{ guide_section.heading }}</h3>
+
+            {% if guide_section.guide_items.value != blank %}
+
+              <div class="guide-items">
+
+                {% for item in guide_section.guide_items.value %}
+
+                  <div class="guide-item">
+
+                    {% if item.image != blank %}
+                      <img
+                        src="{{ item.image | image_url: width:300 }}"
+                        alt="{{ item.title }}"
+                        width="150"
+                        height="150"
+                      >
+                    {% endif %}
+
+                    <div class="guide-content">
+
+                      <h4>{{ item.title }}</h4>
+
+                      {% if item.description != blank %}
+                        <div>{{ item.description | metafield_tag }}</div>
+                      {% endif %}
+
+                    </div>
+
+                  </div>
+
+                {% endfor %}
+
+              </div>
+
+            {% else %}
+
+              <p>No guide items found.</p>
+
+            {% endif %}
+
+          </div>
+
+        {% endfor %}
+
+      {% endif %}
+
+    </div>
+
+  {% endif %}
+
+</div>
+
+<style>
+
+.product-guide{
+margin:60px 0;
+}
+
+.product-guide__title{
+margin-bottom:40px;
+font-size:34px;
+}
+
+.guide-section{
+margin-bottom:40px;
+padding:25px;
+border:1px solid #e5e5e5;
+border-radius:12px;
+}
+
+.guide-section h3{
+margin-bottom:25px;
+}
+
+.guide-item{
+display:flex;
+gap:20px;
+align-items:flex-start;
+margin-bottom:20px;
+}
+
+.guide-item img{
+border-radius:10px;
+object-fit:cover;
+}
+
+.guide-content h4{
+margin-bottom:10px;
+}
+
+@media(max-width:749px){
+
+.guide-item{
+
+display:block;
+
+}
+
+.guide-item img{
+
+display:block;
+
+margin-bottom:15px;
+
+width:100%;
+
+height:auto;
+
+}
+
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Product Guide",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_first_only",
+      "label": "Show first section only",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Guide"
+    }
+  ]
+}
+{% endschema %}

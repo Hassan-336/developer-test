@@ -1,0 +1,91 @@
+/* ==========================================================
+   Feature Card Widget Styles
+   ========================================================== */
+
+.mct-feature-card {
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.mct-feature-card:hover {
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+}
+
+.mct-feature-card__image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+
+.mct-feature-card__title {
+    margin: 15px 0 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.mct-feature-card__description {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.mct-feature-card__btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* ----------------------------------------------------------
+   LAYOUT 1 - Image on top (default flex column)
+   Image
+   Title
+   Description
+   Button
+---------------------------------------------------------- */
+.mct-feature-card--layout-1 {
+    display: flex;
+    flex-direction: column;
+}
+
+.mct-feature-card--layout-1 .mct-feature-card__image {
+    margin-bottom: 10px;
+}
+
+/* ----------------------------------------------------------
+   LAYOUT 2 - Image on the left, content on the right
+   Image | Title
+         | Description
+         | Button
+---------------------------------------------------------- */
+.mct-feature-card--layout-2 {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.mct-feature-card--layout-2 .mct-feature-card__image {
+    flex: 0 0 35%;
+    max-width: 35%;
+}
+
+.mct-feature-card--layout-2 .mct-feature-card__body {
+    flex: 1;
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE: force Layout 2 to collapse into Layout 1 style
+   automatically on mobile (image on top, stacked content)
+---------------------------------------------------------- */
+@media (max-width: 767px) {
+    .mct-feature-card--layout-2 {
+        flex-direction: column;
+    }
+
+    .mct-feature-card--layout-2 .mct-feature-card__image {
+        flex: 1 1 100%;
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+}

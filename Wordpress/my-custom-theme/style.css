@@ -1,0 +1,38 @@
+/*
+Theme Name: My Custom Theme
+Theme URI: https://example.com
+Author: Your Name
+Author URI: https://example.com
+Description: A custom WordPress theme built from scratch with Elementor page builder support, custom widgets, and Bootstrap 5.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.6
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: my-custom-theme
+*/
+
+/* Basic fallback styles (Bootstrap 5 handles most layout via CDN in header.php) */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.site-header {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.site-footer {
+    padding: 20px 0;
+    margin-top: 40px;
+    background: #f8f9fa;
+    text-align: center;
+}
+
+.site-logo img {
+    max-height: 50px;
+}
